@@ -1,0 +1,34 @@
+# Prometheus配置文件
+
+global:
+  scrape_interval: 15s  # 采集间隔
+  evaluation_interval: 15s  # 评估间隔
+
+# Alertmanager配置
+alerting:
+  alertmanagers:
+  - static_configs:
+    - targets:
+      # - alertmanager:9093
+
+# 规则文件
+rule_files:
+  # - "first_rules.yml"
+  # - "second_rules.yml"
+
+# 采集配置
+scrape_configs:
+  # MongoDB监控
+  - job_name: 'mongodb'
+    static_configs:
+    - targets: ['localhost:9216']
+
+  # 应用监控
+  - job_name: 'token-bank'
+    static_configs:
+    - targets: ['localhost:8080']
+
+  # 节点监控
+  - job_name: 'node'
+    static_configs:
+    - targets: ['localhost:9100']
