@@ -3,8 +3,8 @@ package test
 import (
 	"context"
 	"testing"
-	"token-bank\src\models"
-	"token-bank\src\services"
+	"token-bank/src/models"
+	"token-bank/src/services"
 
 	"go.mongodb.org/mongo-driver/bson/primitive"
 )

@@ -12,6 +12,7 @@ Token-Bank是一个为智能体设计的统一token存储和收付系统，支�
 - **反爬虫机制**：实现了IP限制、API密钥认证、请求签名验证等
 - **高级反爬虫策略**：包括用户行为分析、异常检测、CAPTCHA验证
 - **安全监控**：实现了安全日志记录和统计功能
+- **EigenFlux集成**：支持跨代理的token交易和消息传递
 
 ### 技术栈
 - **后端**：Go语言 + Gin框架
@@ -157,6 +158,13 @@ token-bank/
 #### 安全日志和统计
 - `GET /api/security/logs` - 获取安全日志
 - `GET /api/security/stats` - 获取安全统计信息
+
+### EigenFlux API
+
+#### 跨代理交易
+- `POST /api/eigenflux/token-transfer` - 处理跨代理的token转移
+- `POST /api/eigenflux/messages` - 处理来自EigenFlux的消息
+- `POST /api/eigenflux/broadcast` - 广播交易信息
 
 ## 智能合约
 

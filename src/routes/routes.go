@@ -1,6 +1,7 @@
 package routes
 
 import (
+	"net/http"
 	"time"
 
 	"github.com/gin-gonic/gin"
@@ -134,6 +135,17 @@ func SetupRoutes(r *gin.Engine) {
 			underlying.PUT("/id/:id", controllers.UpdateUnderlyingID)
 			underlying.DELETE("/id/:id", controllers.DeleteUnderlyingID)
 			underlying.GET("/transaction/:transactionId", controllers.GetUnderlyingIDsByTransaction)
+		}
+
+		// EigenFlux路由
+		eigenflux := api.Group("/eigenflux")
+		{
+			// 处理token转移
+			eigenflux.POST("/token-transfer", controllers.ProcessTokenTransfer)
+			// 处理来自EigenFlux的消息
+			eigenflux.POST("/messages", controllers.HandleIncomingMessage)
+			// 广播交易信息
+			eigenflux.POST("/broadcast", controllers.BroadcastTransaction)
 		}
 	}
 }

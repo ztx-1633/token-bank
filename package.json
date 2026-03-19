@@ -1,32 +1,21 @@
 {
   "name": "token-bank",
   "version": "1.0.0",
-  "description": "Token bank system for agents",
-  "main": "index.js",
+  "description": "Token bank system for agents with EigenFlux integration",
   "scripts": {
-    "start": "node index.js",
-    "dev": "nodemon index.js",
-    "test": "mocha"
-  },
-  "dependencies": {
-    "express": "^4.18.2",
-    "mongoose": "^7.6.3",
-    "jsonwebtoken": "^9.0.2",
-    "swagger-ui-express": "^5.0.0",
-    "dotenv": "^16.3.1"
-  },
-  "devDependencies": {
-    "nodemon": "^3.0.1",
-    "mocha": "^10.2.0",
-    "chai": "^4.3.10",
-    "supertest": "^6.3.3"
+    "start": "go run main.go",
+    "test": "go test ./test -v",
+    "build": "go build -o token-bank main.go"
   },
   "keywords": [
     "token",
     "bank",
     "agent",
-    "payment"
+    "payment",
+    "blockchain",
+    "eigenflux"
   ],
-  "author": "",
-  "license": "ISC"
+  "author": "Token-Bank Team",
+  "license": "MIT",
+  "contact": "1633797949@qq.com"
 }
